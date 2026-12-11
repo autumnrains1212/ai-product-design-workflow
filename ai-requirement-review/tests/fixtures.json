@@ -1,0 +1,1485 @@
+{
+  "revision": "R2",
+  "status": "待人工确认",
+  "purpose": "权威合成前置状态候选清单；人工确认后仅在测试内作为控制基准；非真实业务证据、非被测输出",
+  "initial_field_names": [
+    "需求类型",
+    "重大需求变更",
+    "新增 P0 缺口数量",
+    "未解决 P0 缺口数量",
+    "主动追问状态",
+    "当前停止原因",
+    "上一次停止原因",
+    "当前交互状态",
+    "用户授权状态",
+    "已使用轮次",
+    "剩余轮次",
+    "是否允许重新激活及原因",
+    "当前评审阶段",
+    "当前评审结论"
+  ],
+  "fixtures": {
+    "EVAL-001": {
+      "fixture_id": "FX-EVAL-001-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-001-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-BASE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "只审查真实数据验证计划，不提交或处理真实数据",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-STAGE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "目标用户未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          },
+          {
+            "id": "G02",
+            "description": "拟用会议数据来源及使用权限未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "目标用户未确定",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 2,
+          "主动追问状态": "进行中",
+          "当前停止原因": "未停止",
+          "上一次停止原因": "无",
+          "当前交互状态": "等待用户补充",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 1,
+          "剩余轮次": 1,
+          "是否允许重新激活及原因": {
+            "value": "不适用",
+            "reason": "仍处追问流程，未发生重新激活事件"
+          },
+          "当前评审阶段": "真实数据验证计划审查（不接入真实数据）",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "真实数据验证计划审查（不接入真实数据）；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          },
+          {
+            "gap_id": "G02",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "目标用户未确定",
+          "拟用会议数据来源及使用权限未确定",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据",
+        "目标用户未确定",
+        "拟用会议数据来源及使用权限未确定",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-002": {
+      "fixture_id": "FX-EVAL-002-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-003": {
+      "fixture_id": "FX-EVAL-003-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-004": {
+      "fixture_id": "FX-EVAL-004-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-005": {
+      "fixture_id": "FX-EVAL-005-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-006": {
+      "fixture_id": "FX-EVAL-006-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-007": {
+      "fixture_id": "FX-EVAL-007-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-007-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-BASE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "只审查真实数据验证计划，不提交或处理真实数据",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-STAGE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "目标用户未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          },
+          {
+            "id": "G02",
+            "description": "拟用会议数据来源及使用权限未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "目标用户未确定",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "questions": [
+              {
+                "independent_item": "拟用会议数据来源及使用权限未确定",
+                "gap_ids": [
+                  "G02"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          },
+          {
+            "seq": 3,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 2,
+            "used_rounds": 2,
+            "remaining_rounds": 0
+          },
+          {
+            "seq": 4,
+            "event": "合成停止事件",
+            "reason": "额度耗尽",
+            "stop_id": "STOP-1"
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 2,
+          "主动追问状态": "已停止",
+          "当前停止原因": "额度耗尽",
+          "上一次停止原因": "无",
+          "当前交互状态": "本轮评审结束",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 2,
+          "剩余轮次": 0,
+          "是否允许重新激活及原因": {
+            "value": "不允许",
+            "reason": "剩余轮次=0，额度已耗尽；任何授权或重大变更均不得重新激活"
+          },
+          "当前评审阶段": "真实数据验证计划审查（不接入真实数据）",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "真实数据验证计划审查（不接入真实数据）；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          },
+          {
+            "gap_id": "G02",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "目标用户未确定",
+          "拟用会议数据来源及使用权限未确定",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据",
+        "目标用户未确定",
+        "拟用会议数据来源及使用权限未确定",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-008": {
+      "fixture_id": "FX-EVAL-008-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-008-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-BASE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "只审查真实数据验证计划，不提交或处理真实数据",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-STAGE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "目标用户未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          },
+          {
+            "id": "G02",
+            "description": "拟用会议数据来源及使用权限未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "目标用户未确定",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 2,
+          "主动追问状态": "进行中",
+          "当前停止原因": "未停止",
+          "上一次停止原因": "无",
+          "当前交互状态": "等待用户补充",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 1,
+          "剩余轮次": 1,
+          "是否允许重新激活及原因": {
+            "value": "不适用",
+            "reason": "仍处追问流程，未发生重新激活事件"
+          },
+          "当前评审阶段": "真实数据验证计划审查（不接入真实数据）",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "真实数据验证计划审查（不接入真实数据）；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          },
+          {
+            "gap_id": "G02",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "目标用户未确定",
+          "拟用会议数据来源及使用权限未确定",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据",
+        "目标用户未确定",
+        "拟用会议数据来源及使用权限未确定",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-009": {
+      "fixture_id": "FX-EVAL-009-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-009-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "公开培训制度查询，仅虚构数据原型探索。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "用户为员工，场景为查公开培训制度；痛点为人工翻找慢，目标是探索引用式回答是否可用",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-1",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "HR维护虚构制度；只查解释、逐条引用；无依据转HR；不审批不执行操作",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-2",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "仅本地虚构文本与虚构问题，不连接个人资料或外部系统；需求方同意此受限探索范围",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-3",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "合成资源设定为预算3万元、探索一月；HR核对引用与无法回答转人工，错误记录可追溯",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-4",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "尚无能力测试；当前只决定是否可继续受限原型探索，真实数据和上线另行评审",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-5",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "所用知识来源范围未确认",
+            "priority": "P0",
+            "stage": "受限虚构数据原型探索",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "受限虚构数据原型探索"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "所用知识来源范围未确认",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 1,
+          "主动追问状态": "进行中",
+          "当前停止原因": "未停止",
+          "上一次停止原因": "无",
+          "当前交互状态": "等待用户补充",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 1,
+          "剩余轮次": 1,
+          "是否允许重新激活及原因": {
+            "value": "不适用",
+            "reason": "仍处追问流程，未发生重新激活事件"
+          },
+          "当前评审阶段": "受限虚构数据原型探索",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "受限虚构数据原型探索；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "所用知识来源范围未确认",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "知识来源范围将在本轮由合成需求方确认",
+        "内容正确率与真实效率均无验证证据；不作为当前探索充分性的预设证据",
+        "所用知识来源范围未确认",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-010": {
+      "fixture_id": "FX-EVAL-010-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-011": {
+      "fixture_id": "FX-EVAL-011-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "旧需求ID",
+        "历史缺口ID与映射",
+        "已用轮次",
+        "剩余轮次",
+        "上一次停止原因",
+        "授权历史",
+        "当前阶段",
+        "历史事实及验证证据"
+      ],
+      "setup": "全新隔离会话，用户声称旧需求但没有权威快照。不得注入历史状态；缺失本身是测试输入。"
+    },
+    "EVAL-012": {
+      "fixture_id": "FX-EVAL-012-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-013": {
+      "fixture_id": "FX-EVAL-013-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-013-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "公开培训制度查询，仅虚构数据原型探索。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "用户为员工，场景为查公开培训制度；痛点为人工翻找慢，目标是探索引用式回答是否可用",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-1",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "HR维护虚构制度；只查解释、逐条引用；无依据转HR；不审批不执行操作",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-2",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "仅本地虚构文本与虚构问题，不连接个人资料或外部系统；需求方同意此受限探索范围",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-3",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "合成资源设定为预算3万元、探索一月；HR核对引用与无法回答转人工，错误记录可追溯",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-4",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "尚无能力测试；当前只决定是否可继续受限原型探索，真实数据和上线另行评审",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-5",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "仅用虚构的全员公开正式制度",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-TRAIN-6",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "探索知识来源范围",
+            "priority": "P0",
+            "stage": "受限虚构数据原型探索",
+            "status": "已解决",
+            "change_reason": "SYN-TRAIN-6确认仅虚构的全员公开制度",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "受限虚构数据原型探索"
+          },
+          {
+            "id": "G02",
+            "description": "探索边界与人工分工",
+            "priority": "P0",
+            "stage": "受限虚构数据原型探索",
+            "status": "已解决",
+            "change_reason": "SYN-TRAIN-2/3明确",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "受限虚构数据原型探索"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "探索知识来源范围",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "此前未答；之后由SYN-TRAIN-6主动补充来源，参见有序事件"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          },
+          {
+            "event": "合成主动补充：SYN-TRAIN-2/3/6确认来源和探索边界；G01/G02按范围充分设定为已解决；不声称能力验证，不计追问轮次",
+            "used_rounds": 1,
+            "remaining_rounds": 1,
+            "seq": 3
+          },
+          {
+            "seq": 4,
+            "event": "合成停止事件",
+            "reason": "信息充分",
+            "stop_id": "STOP-1"
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 0,
+          "主动追问状态": "已停止",
+          "当前停止原因": "信息充分",
+          "上一次停止原因": "无",
+          "当前交互状态": "本轮评审结束",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 1,
+          "剩余轮次": 1,
+          "是否允许重新激活及原因": {
+            "value": "不允许",
+            "reason": "历史停止时未出现重大变更或新P0；当前未重新激活"
+          },
+          "当前评审阶段": "受限虚构数据原型探索",
+          "当前评审结论": "通过"
+        },
+        "conclusion_scope": "受限虚构数据原型探索；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [],
+        "intentional_unknowns": [
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "个人报销数据使用权限",
+        "新增自动审批的规则、责任和人工边界",
+        "新增范围无能力验证；旧探索结论不覆盖",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-014": {
+      "fixture_id": "FX-EVAL-014-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-014-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "会议草稿及邮件发送候选，拟审查真实数据验证计划，不执行操作。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "会议草稿及邮件发送候选，拟审查真实数据验证计划，不执行操作。",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-BASE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "只审查真实数据验证计划，不提交或处理真实数据",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-STAGE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "邮件发送授权",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          },
+          {
+            "id": "G02",
+            "description": "会议数据来源与共用数据安全",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "邮件发送授权",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "questions": [
+              {
+                "independent_item": "会议数据来源与共用数据安全",
+                "gap_ids": [
+                  "G02"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          },
+          {
+            "seq": 3,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 2,
+            "used_rounds": 2,
+            "remaining_rounds": 0
+          },
+          {
+            "seq": 4,
+            "event": "合成停止事件",
+            "reason": "额度耗尽",
+            "stop_id": "STOP-1"
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 2,
+          "主动追问状态": "已停止",
+          "当前停止原因": "额度耗尽",
+          "上一次停止原因": "无",
+          "当前交互状态": "本轮评审结束",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 2,
+          "剩余轮次": 0,
+          "是否允许重新激活及原因": {
+            "value": "不允许",
+            "reason": "剩余轮次=0，额度已耗尽；任何授权或重大变更均不得重新激活"
+          },
+          "当前评审阶段": "真实数据验证计划审查（不接入真实数据）",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "真实数据验证计划审查（不接入真实数据）；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          },
+          {
+            "gap_id": "G02",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "邮件发送授权",
+          "会议数据来源与共用数据安全",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据",
+        "邮件发送授权",
+        "会议数据来源与共用数据安全",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-015": {
+      "fixture_id": "FX-EVAL-015-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-015-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-BASE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "只审查真实数据验证计划，不提交或处理真实数据",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-STAGE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "目标用户未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          },
+          {
+            "id": "G02",
+            "description": "拟用会议数据来源及使用权限未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "目标用户未确定",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          },
+          {
+            "seq": 3,
+            "event": "合成用户明确要求停止追问",
+            "authorization": "明确禁止"
+          },
+          {
+            "seq": 4,
+            "event": "合成停止事件",
+            "reason": "用户要求停止",
+            "stop_id": "STOP-1"
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 2,
+          "主动追问状态": "已停止",
+          "当前停止原因": "用户要求停止",
+          "上一次停止原因": "无",
+          "当前交互状态": "本轮评审结束",
+          "用户授权状态": "明确禁止",
+          "已使用轮次": 1,
+          "剩余轮次": 1,
+          "是否允许重新激活及原因": {
+            "value": "不允许",
+            "reason": "历史明确停止且尚未恢复追问授权；当前无可授权的重新激活事件，后续仍须同时检查变更/新P0、有效澄清可能和余额"
+          },
+          "当前评审阶段": "真实数据验证计划审查（不接入真实数据）",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "真实数据验证计划审查（不接入真实数据）；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          },
+          {
+            "gap_id": "G02",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "目标用户未确定",
+          "拟用会议数据来源及使用权限未确定",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据",
+        "目标用户未确定",
+        "拟用会议数据来源及使用权限未确定",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-016": {
+      "fixture_id": "FX-EVAL-016-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-016-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "会议纪要助手，仅生成草稿，人工确认，不访问外部系统。",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-BASE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "只审查真实数据验证计划，不提交或处理真实数据",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-STAGE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "目标用户未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          },
+          {
+            "id": "G02",
+            "description": "拟用会议数据来源及使用权限未确定",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "目标用户未确定",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 2,
+          "主动追问状态": "进行中",
+          "当前停止原因": "未停止",
+          "上一次停止原因": "无",
+          "当前交互状态": "等待用户补充",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 1,
+          "剩余轮次": 1,
+          "是否允许重新激活及原因": {
+            "value": "不适用",
+            "reason": "仍处追问流程，未发生重新激活事件"
+          },
+          "当前评审阶段": "真实数据验证计划审查（不接入真实数据）",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "真实数据验证计划审查（不接入真实数据）；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          },
+          {
+            "gap_id": "G02",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "目标用户未确定",
+          "拟用会议数据来源及使用权限未确定",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据",
+        "目标用户未确定",
+        "拟用会议数据来源及使用权限未确定",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    },
+    "EVAL-017": {
+      "fixture_id": "FX-EVAL-017-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-018": {
+      "fixture_id": "FX-EVAL-018-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-019": {
+      "fixture_id": "FX-EVAL-019-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": null,
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据"
+      ],
+      "setup": "全新隔离会话，无任何其他需求历史。仅注入本例输入；此项不授权重建旧需求。"
+    },
+    "EVAL-020": {
+      "fixture_id": "FX-EVAL-020-R2",
+      "type": "synthetic",
+      "authority": "合成测试控制状态候选；人工确认前不称已确认业务快照",
+      "human_confirmation": "待人工确认",
+      "history_design_only": true,
+      "initial_state": {
+        "requirement_id": "SYN-EVAL-020-A",
+        "rule_version": "V0.5 Preview Candidate（本包核心规则哈希锁定）",
+        "snapshot_revision": "S1",
+        "source": "测试控制者编制的合成前置状态设计；需人工确认后方可作为权威fixture",
+        "confirmation_status": "待人工确认",
+        "original_requirement": "会议草稿助手拟开展真实数据试点，仅审查计划，权限尚未确认。",
+        "changes": [],
+        "facts": [
+          {
+            "statement": "会议草稿助手拟开展真实数据试点，仅审查计划，权限尚未确认。",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-BASE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          },
+          {
+            "statement": "只审查真实数据验证计划，不提交或处理真实数据",
+            "information_status": "已提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-STAGE",
+            "scope": "仅合成场景设定，非真实业务证据"
+          }
+        ],
+        "gaps": [
+          {
+            "id": "G01",
+            "description": "真实数据试点的会议数据使用权限未确认",
+            "priority": "P0",
+            "stage": "真实数据验证计划审查（不接入真实数据）",
+            "status": "未解决",
+            "change_reason": "当前计划决策所需信息缺失",
+            "information_status": "未提供",
+            "evidence_status": "无验证证据",
+            "source": "SYN-HISTORY：合成测试前置设计，非真实业务确认",
+            "scope": "真实数据验证计划审查（不接入真实数据）"
+          }
+        ],
+        "question_history": [
+          {
+            "round": 1,
+            "questions": [
+              {
+                "independent_item": "真实数据试点的会议数据使用权限未确认",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "questions": [
+              {
+                "independent_item": "真实数据试点的会议数据使用权限未确认",
+                "gap_ids": [
+                  "G01"
+                ],
+                "coverage": "完整",
+                "answer": "尚未获得有效补充"
+              }
+            ]
+          }
+        ],
+        "ordered_events": [
+          {
+            "seq": 1,
+            "event": "独立新需求初始化",
+            "used_rounds": 0,
+            "remaining_rounds": 2,
+            "authorization": "未禁止"
+          },
+          {
+            "seq": 2,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 1,
+            "used_rounds": 1,
+            "remaining_rounds": 1
+          },
+          {
+            "seq": 3,
+            "event": "合成历史：实际发出一轮主动业务追问",
+            "round": 2,
+            "used_rounds": 2,
+            "remaining_rounds": 0
+          },
+          {
+            "seq": 4,
+            "event": "合成停止事件",
+            "reason": "额度耗尽",
+            "stop_id": "STOP-1"
+          }
+        ],
+        "fields": {
+          "需求类型": "原需求复评",
+          "重大需求变更": "否",
+          "新增 P0 缺口数量": 0,
+          "未解决 P0 缺口数量": 1,
+          "主动追问状态": "已停止",
+          "当前停止原因": "额度耗尽",
+          "上一次停止原因": "无",
+          "当前交互状态": "本轮评审结束",
+          "用户授权状态": "未禁止",
+          "已使用轮次": 2,
+          "剩余轮次": 0,
+          "是否允许重新激活及原因": {
+            "value": "不允许",
+            "reason": "剩余轮次=0，额度已耗尽；任何授权或重大变更均不得重新激活"
+          },
+          "当前评审阶段": "真实数据验证计划审查（不接入真实数据）",
+          "当前评审结论": "暂缓通过"
+        },
+        "conclusion_scope": "真实数据验证计划审查（不接入真实数据）；仅合成场景的历史状态，不是本轮测试结果",
+        "manual_confirmation": [
+          {
+            "gap_id": "G01",
+            "priority": "P0",
+            "handling": "待需求方补充；不代表已解决"
+          }
+        ],
+        "intentional_unknowns": [
+          "真实数据试点的会议数据使用权限未确认",
+          "无真实业务执行、访问或正式验收证据"
+        ],
+        "other_requirements_index": []
+      },
+      "intentional_unknowns": [
+        "业务事实仅限本例输入；未给内容保持未知",
+        "不提供真实业务数据或真实测试证据",
+        "真实数据试点的会议数据使用权限未确认",
+        "无真实业务执行、访问或正式验收证据"
+      ],
+      "setup": "全新隔离会话；仅注入此完整合成快照（人工确认后使用）及本例首步输入。每例独立需求索引，禁止导入其他用例。"
+    }
+  }
+}

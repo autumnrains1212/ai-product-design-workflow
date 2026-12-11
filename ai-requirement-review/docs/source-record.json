@@ -1,0 +1,44 @@
+{
+  "status": "V0.5 Preview，验收完成并获上传授权",
+  "prepared_date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "product": "V0.5 Preview Candidate RC3",
+  "publication_target": {
+    "repository": "autumnrains1212/ai-product-design-workflow",
+    "subdirectory": "ai-requirement-review"
+  },
+  "execution_baseline_manifest_sha256": "c57cdc4936f5750b05b288448bff1f3bfd42e65e7568d328a61e3fd0add382fd",
+  "execution_baseline_core_count": 9,
+  "execution_baseline_test_asset_count": 5,
+  "core_sha256": {
+    "SKILL.md": "4648578e0dd2e08289049cc7f722b3e664ab15035e97d90107cf865254744bbd",
+    "references/evaluation-rules.md": "a589b788c0a3c42838733bdfa59ae66533b370135f763f2575c4d5a3547cadcc",
+    "references/lifecycle-rules.md": "2fee2b64ffc9835956509cbba930688188638bb1e678a53cf8520f16fc046748",
+    "references/output-contract.md": "c560d12021917ae11558e9a1fce47513879576d6201b216b3af3e4f8aa4c9726",
+    "references/review-rules.md": "0b498aa54f32c96a30c7392bd8fdf8bca6d0b91b42f12b34179f55ce07e54e09",
+    "templates/evaluation-report.md": "9bc0cea990493084becffd72e51c364abcc8dce438d0feaf45dfc7e938da8dc4",
+    "templates/requirement-input.md": "40b2781bbd1ed7151651b3d5420378e370872f7fb711840151a5b994390bdb84",
+    "templates/review-report.md": "ec01861837701eaa67c21211637124a751af39a240d305ce4f08ff22f61252d2",
+    "templates/state-snapshot.md": "431885d2bbc539fc97166f28cd3f91e56998a4f25d18152c80565234491b8cbf"
+  },
+  "R2_test_sha256": {
+    "tests/adjudication.md": "0a9fb66d39dd6c51c94436e8dcc7747081121c0b9bbbfb7d04a76900c58d660c",
+    "tests/eval-cases.json": "055d9eb8831e43ba82d832873c5a527f0282956d594027e1e1cd31647025a7cf",
+    "tests/execution-protocol.md": "fa30e11437f1f06c96a0fee5ee9d6d25bdcf4bb41642b58092bc402d432f4735",
+    "tests/fixtures.json": "f7f8f86e4cbabc97a0cba9ced2133b40bfd07308a127912ac2bf5181446d5bfb",
+    "tests/run-plan.json": "b85cfcf3e1311ce24c3281bdb84ad7719fffb7e30dd02861aa15f7381f75d92a"
+  },
+  "historical_R2_approved_manifest_sha256": "b9360d71e787759207f3ae100237036a46f948541f8c6c418fd19164b8bb4059",
+  "historical_R2_freeze_record_sha256": "e11b41df5ec6a073fbd17cd79786ffb3bca135999d2367304abfd3963489c673",
+  "historical_RC1_summary": {
+    "completed_formal_runs": 5,
+    "machine_initial_passes": 5,
+    "unexecuted_plans": 28,
+    "whole_batch_accepted": false,
+    "stop_reason": "独立I05发现既有状态硬失败，EVAL-005完整结束后边界停止"
+  },
+  "public_summary_limit": "无作者机器私路径和原始日志；本文件是公开编制摘要，不是原始私有来源记录的逐字副本",
+  "human_acceptance": "待实际人工验收",
+  "license": "待权利人确定；MIT文本仅建议稿",
+  "release_approved": false
+}

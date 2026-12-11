@@ -1,0 +1,34 @@
+{
+  "record_type": "人工确认的独立冻结记录",
+  "recorded_at": "2026-11-27T10:25:06.802118+08:00",
+  "approval_source": "本聊天用户2026-11-27明确人工确认与执行授权消息",
+  "approver_role": "产品负责人（依用户声明；未提供姓名）",
+  "approval_date_provided": "2026-11-27",
+  "exact_approval_time_provided": null,
+  "recorded_time_is_approval_time": false,
+  "approved_product_version": "V0.5 Preview Candidate",
+  "approved_test_revision": "R2",
+  "baseline_manifest_sha256": "b9360d71e787759207f3ae100237036a46f948541f8c6c418fd19164b8bb4059",
+  "state": "已按用户人工确认记录冻结",
+  "scope": [
+    "接受R2及9份合成状态作为测试控制基线",
+    "五维评分、硬规则及候选解释",
+    "20首测＋13规定复测",
+    "接受EVAL-020历史说明，保留条件分支实际覆盖；未触发不得称验证",
+    "授权SM-01～SM-06设施冒烟"
+  ],
+  "not_authorized": [
+    "正式20用例",
+    "13规定复测",
+    "产品发布",
+    "真实业务数据/操作",
+    "额外付费或扩大权限"
+  ],
+  "review_limits": [
+    "本记录转录用户实际授权，不代表助手代签",
+    "人工原始审阅过程与实际批准时分秒未提供",
+    "冻结的设计文件保留编制时待确认字样，实际冻结状态由本独立记录与清单哈希确定",
+    "不继承任何历史正式测试通过"
+  ],
+  "frozen_files_modified": false
+}
